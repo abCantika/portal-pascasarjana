@@ -24,7 +24,7 @@
                 <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
                     <h2 class="font-headline text-headline-md text-primary">Konsentrasi &amp; Bidang Kajian</h2>
                     <ul class="flex flex-col gap-3">
-                        @foreach ($program['konsentrasi'] as $item)
+                        @foreach ($program['konsentrasi'] ?? [] as $item)
                             <li class="flex items-start gap-3">
                                 <x-icon name="check" class="w-5 h-5 text-secondary shrink-0 mt-0.5" />
                                 <span class="font-body text-body-md text-on-surface-variant">{{ $item }}</span>
@@ -36,7 +36,7 @@
                 <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
                     <h2 class="font-headline text-headline-md text-primary">Prospek Lulusan</h2>
                     <ul class="flex flex-col gap-3">
-                        @foreach ($program['prospek'] as $item)
+                        @foreach ($program['prospek'] ?? [] as $item)
                             <li class="flex items-start gap-3">
                                 <x-icon name="arrow-forward" class="w-4 h-4 text-primary shrink-0 mt-1" />
                                 <span class="font-body text-body-md text-on-surface-variant">{{ $item }}</span>
@@ -48,7 +48,7 @@
                 <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 flex flex-col gap-4">
                     <h2 class="font-headline text-headline-md text-primary">Persyaratan Masuk</h2>
                     <ul class="flex flex-col gap-3">
-                        @foreach ($program['persyaratan'] as $item)
+                        @foreach ($program['persyaratan'] ?? [] as $item)
                             <li class="flex items-start gap-3">
                                 <span class="w-2 h-2 rounded-full bg-accent-gold shrink-0 mt-2"></span>
                                 <span class="font-body text-body-md text-on-surface-variant">{{ $item }}</span>

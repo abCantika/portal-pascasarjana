@@ -19,7 +19,7 @@
                         <h2 class="font-title text-title-lg text-primary">{{ $facility['nama'] }}</h2>
                         <p class="font-body text-body-md text-on-surface-variant">{{ $facility['deskripsi'] }}</p>
                         <ul class="flex flex-col gap-1.5">
-                            @foreach ($facility['rincian'] as $detail)
+                            @foreach ($facility['rincian'] ?? [] as $detail)
                                 <li class="flex items-start gap-2 font-body text-body-sm text-on-surface-variant">
                                     <x-icon name="check" class="w-4 h-4 text-secondary shrink-0 mt-0.5" />
                                     <span>{{ $detail }}</span>

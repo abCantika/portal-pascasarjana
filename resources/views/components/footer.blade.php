@@ -28,13 +28,13 @@
         </div>
 
         <div class="flex flex-col gap-3">
-            <h2 class="font-label text-label-lg text-accent-gold">Sistem Informasi</h2>
+            <h2 class="font-label text-label-lg text-accent-gold">Tautan Terkait</h2>
             <ul class="flex flex-col gap-2 font-body text-body-sm text-primary-container">
-                <li><a href="#" class="hover:text-on-primary hover:underline">SIAKAD Pascasarjana</a></li>
-                <li><a href="#" class="hover:text-on-primary hover:underline">Portal E-Journal URI</a></li>
-                <li><a href="#" class="hover:text-on-primary hover:underline">Repository Tesis &amp; Disertasi</a></li>
-                <li><a href="#" class="hover:text-on-primary hover:underline">Sistem Informasi Riset (SIMRIS)</a></li>
-                <li><a href="#" class="hover:text-on-primary hover:underline">Perpustakaan Digital Terpadu</a></li>
+                @forelse ($siteLinks as $link)
+                    <li><a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-on-primary hover:underline">{{ $link['label'] }}</a></li>
+                @empty
+                    <li>Belum ada tautan.</li>
+                @endforelse
             </ul>
         </div>
 

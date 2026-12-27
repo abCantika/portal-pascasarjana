@@ -2,7 +2,7 @@
 @if ($featured)
     <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         <div class="lg:col-span-6 bg-surface-container-low">
-            <img src="{{ asset('images/' . $post['gambar']) }}" alt="" class="w-full h-full object-cover min-h-56" loading="lazy">
+            <img src="{{ $post['gambar_url'] }}" alt="" class="w-full h-full object-cover min-h-56" loading="lazy">
         </div>
         <div class="lg:col-span-6 p-6 md:p-8 flex flex-col justify-center gap-4">
             <div class="flex items-center gap-3">
@@ -21,7 +21,7 @@
     </article>
 @else
     <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col h-full">
-        <img src="{{ asset('images/' . $post['gambar']) }}" alt="" class="w-full h-44 object-cover" loading="lazy">
+        <img src="{{ $post['gambar_url'] }}" alt="" class="w-full h-44 object-cover" loading="lazy">
         <div class="p-6 flex flex-col justify-between gap-3 flex-1">
             <div class="flex flex-col gap-2">
                 <span class="font-label text-label-sm text-secondary">{{ strtoupper($post['kategori']) }} • {{ strtoupper($post['tanggal_label']) }}</span>

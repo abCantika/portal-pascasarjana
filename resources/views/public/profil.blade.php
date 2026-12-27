@@ -8,7 +8,7 @@
 <section class="py-12 md:py-16">
     <div class="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-4">
-            <img src="{{ asset('images/' . $direktur['foto']) }}" alt="Foto Direktur SPs URI" class="w-full aspect-[4/5] object-cover rounded-md border border-outline-variant">
+            <img src="{{ $direktur['foto_url'] }}" alt="Foto Direktur SPs URI" class="w-full aspect-[4/5] object-cover rounded-md border border-outline-variant">
         </div>
         <div class="lg:col-span-8 flex flex-col gap-5">
             <span class="font-label text-label-md text-secondary">SAMBUTAN DIREKTUR</span>

@@ -54,8 +54,8 @@
                 <div class="flex items-start gap-3">
                     <x-icon name="library" class="w-5 h-5 text-primary shrink-0 mt-0.5" />
                     <div class="flex flex-col">
-                        <span class="font-title text-title-md text-on-surface">6 Program Pascasarjana</span>
-                        <span class="font-body text-body-sm text-on-surface-variant">4 Magister &amp; 2 Doktor terakreditasi</span>
+                        <span class="font-title text-title-md text-on-surface">{{ $totalPrograms }} Program Pascasarjana</span>
+                        <span class="font-body text-body-sm text-on-surface-variant">Magister (S2) &amp; Doktor (S3) terakreditasi</span>
                     </div>
                 </div>
                 <div class="flex items-start gap-3">
@@ -97,7 +97,7 @@
 <section class="py-12 md:py-16">
     <div class="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-4">
-            <img src="{{ asset('images/' . $sambutanDirektur['foto']) }}" alt="Foto Direktur SPs URI" class="w-full aspect-[4/5] object-cover rounded-md border border-outline-variant">
+            <img src="{{ $sambutanDirektur['foto_url'] }}" alt="Foto Direktur SPs URI" class="w-full aspect-[4/5] object-cover rounded-md border border-outline-variant">
         </div>
         <div class="lg:col-span-8 flex flex-col gap-5">
             <span class="font-label text-label-md text-secondary">SAMBUTAN DIREKTUR</span>
@@ -142,7 +142,11 @@
         <x-section-title eyebrow="INFORMASI TERKINI" title="Berita &amp; Pengumuman" href="{{ route('berita.index') }}" linkText="Semua Berita" />
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-8 flex flex-col gap-6">
-                <x-card-berita :post="$beritaUtama" featured />
+                @if ($beritaUtama)
+                    <x-card-berita :post="$beritaUtama" featured />
+                @else
+                    <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-8 font-body text-body-md text-on-surface-variant">Belum ada berita terbit.</div>
+                @endif
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     @foreach ($beritaLainnya as $post)
                         <x-card-berita :post="$post" />

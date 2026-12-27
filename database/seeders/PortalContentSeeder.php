@@ -123,6 +123,39 @@ class PortalContentSeeder extends Seeder
                 'penulis' => null,
                 'jabatan' => null,
             ],
+            [
+                'slug' => 'visi',
+                'judul' => 'Visi',
+                'konten' => 'Menjadi sekolah pascasarjana unggul di Asia Tenggara yang menghasilkan peneliti dan pemimpin berintegritas untuk pembangunan berkelanjutan.',
+                'foto' => null,
+                'penulis' => null,
+                'jabatan' => null,
+            ],
+            [
+                'slug' => 'misi',
+                'judul' => 'Misi',
+                'konten' => implode("\n", [
+                    'Menyelenggarakan program Magister (S2) dan Doktor (S3) berbasis riset interdisipliner dengan standar mutu internasional.',
+                    'Menghasilkan publikasi ilmiah dan inovasi yang menjawab tantangan kebijakan publik, lingkungan, dan ketahanan nasional.',
+                    'Memperkuat kolaborasi akademik dengan lembaga riset, pemerintah, industri, serta perguruan tinggi dalam dan luar negeri.',
+                    'Membangun tata kelola akademik yang transparan, akuntabel, dan berpihak pada kemajuan mahasiswa.',
+                ]),
+                'foto' => null,
+                'penulis' => null,
+                'jabatan' => null,
+            ],
+            [
+                'slug' => 'tujuan',
+                'judul' => 'Tujuan Penyelenggaraan',
+                'konten' => implode("\n", [
+                    'Meningkatkan kapasitas dosen pembimbing dan kualitas bimbingan tesis/disertasi.',
+                    'Memperluas akses data, laboratorium, dan publikasi ilmiah bagi seluruh mahasiswa.',
+                    'Meningkatkan serapan hasil riset dalam perumusan kebijakan pada tingkat nasional dan daerah.',
+                ]),
+                'foto' => null,
+                'penulis' => null,
+                'jabatan' => null,
+            ],
         ];
 
         foreach ($pages as $page) {

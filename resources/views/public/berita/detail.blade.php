@@ -21,10 +21,10 @@
                 </a>
             </div>
 
-            <img src="{{ asset('images/' . $post['gambar']) }}" alt="" class="w-full aspect-[16/8] object-cover rounded-md border border-outline-variant">
+            <img src="{{ $post['gambar_url'] }}" alt="" class="w-full aspect-[16/8] object-cover rounded-md border border-outline-variant">
 
             <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 md:p-8 flex flex-col gap-5">
-                @foreach ($post['isi'] as $paragraph)
+                @foreach ($post['isi'] ?? [] as $paragraph)
                     <p class="font-body text-body-lg text-on-surface-variant text-pretty">{{ $paragraph }}</p>
                 @endforeach
             </div>

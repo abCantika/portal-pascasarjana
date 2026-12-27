@@ -49,7 +49,7 @@
                     <select id="waktu" name="waktu" class="w-full px-3 py-2.5 rounded border border-outline-variant bg-surface-container-lowest font-body text-body-md text-on-surface focus:outline-none focus:border-primary">
                         <option value="all" @selected($filters['waktu'] === 'all')>Semua Waktu</option>
                         <option value="minggu-ini" @selected($filters['waktu'] === 'minggu-ini')>Minggu Ini</option>
-                        <option value="bulan-ini" @selected($filters['waktu'] === 'bulan-ini')>Januari 2027</option>
+                        <option value="bulan-ini" @selected($filters['waktu'] === 'bulan-ini')>{{ now()->translatedFormat('F Y') }}</option>
                     </select>
                 </div>
                 <div class="lg:col-span-1 flex gap-2">

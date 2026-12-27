@@ -6,6 +6,7 @@ use App\Models\Concerns\GeneratesUniqueSlug;
 use Database\Factories\StudyProgramFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -43,6 +44,11 @@ class StudyProgram extends Model
     public function seminars(): HasMany
     {
         return $this->hasMany(Seminar::class);
+    }
+
+    protected function semester(): Attribute
+    {
+        return Attribute::get(fn (): ?int => $this->lama_studi);
     }
 
     public function scopePublished(Builder $query): Builder

@@ -30,7 +30,7 @@
                 <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-6 md:p-8 flex flex-col gap-5">
                     <h2 class="font-headline text-headline-md text-primary">Daftar Penguji &amp; Pembimbing</h2>
                     <ul class="flex flex-col divide-y divide-outline-variant">
-                        @foreach ($seminar['penguji'] as $person)
+                        @foreach ($seminar['penguji'] ?? [] as $person)
                             <li class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                                 <span class="font-body text-body-md text-on-surface">{{ $person['nama'] }}</span>
                                 <span class="font-label text-label-sm text-secondary">{{ $person['peran'] }}</span>
