@@ -59,7 +59,17 @@
                             <p class="font-body text-body-sm text-on-surface-variant">Berkas saat ini: {{ basename($item->{$name}) }}</p>
                         @endif
                     @else
-                        <input id="field-{{ $name }}" type="{{ $type === 'datetime-local' ? 'datetime-local' : $type }}" name="{{ $name }}" value="{{ is_string($current) || is_numeric($current) ? $current : ($current?->format($type === 'date' ? 'Y-m-d' : 'Y-m-d\TH:i') ?? '') }}" @required($isRequired) class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                        @php
+                            $format = $type === 'date' ? 'Y-m-d' : 'Y-m-d\TH:i';
+                            if ($current instanceof \DateTimeInterface) {
+                                $inputValue = $current->format($format);
+                            } elseif (is_string($current) || is_numeric($current)) {
+                                $inputValue = (string) $current;
+                            } else {
+                                $inputValue = '';
+                            }
+                        @endphp
+                        <input id="field-{{ $name }}" type="{{ $type === 'datetime-local' ? 'datetime-local' : $type }}" name="{{ $name }}" value="{{ $inputValue }}" @required($isRequired) class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
                     @endif
 
                     @if (isset($field['help']))
