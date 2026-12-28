@@ -8,15 +8,17 @@ class MediaUrl
 {
     public static function resolve(?string $path, string $fallback = 'hero-academic.svg'): string
     {
-        if ($path === null || trim($path) === '') {
-            return asset('images/'.$fallback);
+        $cleanPath = trim((string) $path);
+
+        if ($cleanPath === '' || $cleanPath === '0') {
+            return asset('images/'.ltrim($fallback, '/'));
         }
 
-        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/')) {
-            return $path;
+        if (str_starts_with($cleanPath, 'http://') || str_starts_with($cleanPath, 'https://') || str_starts_with($cleanPath, '/')) {
+            return $cleanPath;
         }
 
-        $cleanPath = ltrim($path, '/');
+        $cleanPath = ltrim($cleanPath, '/');
 
         if (str_starts_with($cleanPath, 'portal/')) {
             if (config('filesystems.default') === 's3') {
