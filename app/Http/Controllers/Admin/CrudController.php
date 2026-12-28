@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 abstract class CrudController extends Controller
 {
@@ -99,7 +100,7 @@ abstract class CrudController extends Controller
 
         return redirect()
             ->route('admin.'.$this->resourceKey.'.index')
-            ->with('status', $this->meta()['singular'].' berhasil dihapus.');
+            ->with('status', $meta['singular'].' berhasil dihapus.');
     }
 
     protected function meta(): array
@@ -126,13 +127,15 @@ abstract class CrudController extends Controller
     protected function prepareData(AdminRequest $request): array
     {
         $data = $request->validated();
+        $disk = config('filesystems.default', 's3');
 
         foreach ($this->meta()['fields'] as $name => $field) {
             $type = $field['type'];
 
             if ($type === 'file') {
                 if ($request->hasFile($name)) {
-                    $data[$name] = $request->file($name)->store('portal', 'public');
+                    $path = $request->file($name)->store('portal', $disk);
+                    $data[$name] = $path;
                 } else {
                     unset($data[$name]);
                 }
