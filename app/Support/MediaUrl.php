@@ -16,10 +16,27 @@ class MediaUrl
             return $path;
         }
 
-        if (str_starts_with($path, 'portal/')) {
-            return Storage::disk('public')->url($path);
+        $cleanPath = ltrim($path, '/');
+
+        if (str_starts_with($cleanPath, 'portal/')) {
+            if (config('filesystems.default') === 's3') {
+                $baseUrl = rtrim((string) config('filesystems.disks.s3.url'), '/');
+
+                if ($baseUrl !== '') {
+                    // Cegah dobel `/portal/portal/...` jika AWS_URL sudah berakhiran `/portal`
+                    $objectKey = str_ends_with($baseUrl, '/portal')
+                        ? substr($cleanPath, strlen('portal/'))
+                        : $cleanPath;
+
+                    return $baseUrl.'/'.ltrim($objectKey, '/');
+                }
+
+                return Storage::disk('s3')->url($cleanPath);
+            }
+
+            return Storage::disk('public')->url($cleanPath);
         }
 
-        return asset('images/'.$path);
+        return asset('images/'.$cleanPath);
     }
 }
