@@ -1,26 +1,23 @@
 @extends('layouts.public')
-
 @section('title', 'Beranda Portal Sekolah Pascasarjana')
-
 @section('content')
 <section
     x-data="{ slide: 0, slides: @js($heroSlides) }"
-    x-init="setInterval(() => slide = (slide + 1) % slides.length, 7000)"
+    x-init="if (slides.length > 1) setInterval(() => slide = (slide + 1) % slides.length, 7000)"
     class="relative bg-primary overflow-hidden"
 >
     <div class="absolute inset-0">
         <template x-for="(item, index) in slides" :key="index">
             <img
-                x-show="slide === index"
+                x-show="slide === index && Boolean(item.image_url)"
                 x-bind:src="item.image_url"
-                alt=""
-                class="w-full h-full object-cover opacity-35"
+                x-bind:alt="item.judul ?? ''"
+                class="w-full h-full object-cover object-center opacity-60"
                 x-transition.opacity.duration.700ms
             >
         </template>
-        <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/50"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/65 to-primary/25"></div>
     </div>
-
     <div class="relative max-w-7xl mx-auto px-4 md:px-6 py-20 md:py-28 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-8 flex flex-col gap-5">
             <template x-for="(item, index) in slides" :key="index">
@@ -40,7 +37,6 @@
                 </a>
             </div>
         </div>
-
         <div class="lg:col-span-4 flex flex-col gap-4 bg-surface-container-lowest/95 border border-outline-variant rounded-md p-6">
             <span class="font-label text-label-md text-secondary">AKADEMIK HARI INI</span>
             <div class="flex flex-col gap-3">
@@ -68,7 +64,6 @@
             </div>
         </div>
     </div>
-
     <div class="relative border-t border-primary-hover">
         <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between gap-4">
             <div class="flex items-center gap-2" aria-label="Navigasi slide">
@@ -93,7 +88,6 @@
         </div>
     </div>
 </section>
-
 <section class="py-12 md:py-16">
     <div class="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-4">
@@ -114,7 +108,6 @@
         </div>
     </div>
 </section>
-
 <section class="bg-surface-container-low py-12 md:py-16">
     <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-8">
         <x-section-title eyebrow="AGENDA AKADEMIK" title="Jadwal Seminar Terdekat" href="{{ route('seminar.index') }}" linkText="Semua Jadwal" />
@@ -125,7 +118,6 @@
         </div>
     </div>
 </section>
-
 <section class="py-12 md:py-16">
     <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-8">
         <x-section-title eyebrow="PENDIDIKAN PASCASARJANA" title="Program Studi Unggulan" href="{{ route('program.index') }}" linkText="Semua Program" />
@@ -136,7 +128,6 @@
         </div>
     </div>
 </section>
-
 <section class="bg-surface-container-low py-12 md:py-16">
     <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-8">
         <x-section-title eyebrow="INFORMASI TERKINI" title="Berita &amp; Pengumuman" href="{{ route('berita.index') }}" linkText="Semua Berita" />
@@ -170,7 +161,6 @@
         </div>
     </div>
 </section>
-
 <section class="py-12 md:py-16">
     <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col gap-8">
         <x-section-title eyebrow="LINGKUNGAN BELAJAR" title="Fasilitas Akademik" href="{{ route('fasilitas') }}" linkText="Detail Fasilitas" />
@@ -181,7 +171,6 @@
         </div>
     </div>
 </section>
-
 <section class="bg-accent-gold py-10">
     <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex flex-col gap-1.5">

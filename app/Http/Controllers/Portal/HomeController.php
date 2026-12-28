@@ -23,8 +23,30 @@ class HomeController extends Controller
 
         $sambutan = Page::published()->where('slug', 'sambutan-direktur')->first();
 
+        $heroSlides = HeroSlide::published()
+            ->orderBy('urutan')
+            ->get()
+            ->map(function (HeroSlide $slide): array {
+                $rawPath = $slide->image_path ?? $slide->gambar ?? $slide->foto ?? null;
+                $imageUrl = $slide->image_url ?? null;
+
+                if (! $imageUrl && is_string($rawPath) && $rawPath !== '') {
+                    $imageUrl = str_starts_with($rawPath, 'http://') || str_starts_with($rawPath, 'https://') || str_starts_with($rawPath, '/')
+                        ? $rawPath
+                        : asset('storage/' . ltrim($rawPath, '/'));
+                }
+
+                return [
+                    'eyebrow' => $slide->eyebrow,
+                    'judul' => $slide->judul,
+                    'deskripsi' => $slide->deskripsi,
+                    'image_url' => $imageUrl,
+                ];
+            })
+            ->values();
+
         return view('public.home', [
-            'heroSlides' => HeroSlide::published()->orderBy('urutan')->get(),
+            'heroSlides' => $heroSlides,
             'sambutanDirektur' => [
                 'foto_url' => $sambutan?->foto_url ?? asset('images/direktur.svg'),
                 'nama' => $sambutan?->penulis ?? 'Direktur Sekolah Pascasarjana URI',
