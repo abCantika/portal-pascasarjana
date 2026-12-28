@@ -1,0 +1,6 @@
+﻿Laravel 13
+PHP 8.4 (FrankenPHP)
+Caddy
+PostgreSQL (Supabase Pooler)
+Supabase Storage (S3 / league/flysystem-aws-s3-v3)
+Tailwind CSS & Alpine.js (Vite)
