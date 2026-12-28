@@ -57,7 +57,7 @@ abstract class CrudController extends Controller
     {
         $meta = $this->meta();
         $data = $this->prepareData($request);
-        $model = $meta['model']::create($data);
+        $meta['model']::create($data);
 
         return redirect()
             ->route('admin.'.$this->resourceKey.'.index')
@@ -94,6 +94,23 @@ abstract class CrudController extends Controller
 
         if ($this->resourceKey === 'users' && $resource->is(Auth::user())) {
             return back()->withErrors(['delete' => 'Akun yang sedang digunakan tidak dapat dihapus.']);
+        }
+
+        $meta = $this->meta();
+        $disk = config('filesystems.default', 's3');
+
+        foreach ($meta['fields'] as $name => $field) {
+            if (($field['type'] ?? null) === 'file') {
+                $path = $resource->getAttribute($name);
+
+                if (is_string($path) && $path !== '' && ! str_starts_with($path, 'http://') && ! str_starts_with($path, 'https://')) {
+                    try {
+                        Storage::disk($disk)->delete($path);
+                    } catch (\Throwable $e) {
+                        report($e);
+                    }
+                }
+            }
         }
 
         $resource->delete();
